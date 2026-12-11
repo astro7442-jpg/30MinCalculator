@@ -1,0 +1,19 @@
+{
+  "name": "30 minutos",
+  "short_name": "30 minutos",
+  "description": "Reloj local y registro de horas previstas 30 minutos después.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="30 minutos">
+  <meta name="description" content="Reloj local con tickets de hora prevista a 30 minutos.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>30 minutos</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="header">
+      <div class="app-mark" aria-hidden="true"><span class="mark-dot"></span><span>30</span></div>
+      <div class="header-copy">
+        <div class="eyebrow">RELOJ · REGISTRO LOCAL</div>
+        <h1>30 minutos</h1>
+      </div>
+      <button id="installBtn" class="install-btn hidden" type="button" aria-label="Instalar aplicación">Instalar</button>
+    </header>
+
+    <section class="clock-section" aria-label="Reloj actual">
+      <div class="date-block">
+        <div id="weekday" class="weekday">--</div>
+        <div id="fullDate" class="full-date">Cargando fecha...</div>
+      </div>
+
+      <div class="clock-frame">
+        <div class="clock-label">HORA ACTUAL</div>
+        <div class="digital-clock" aria-live="off">
+          <span id="clockTime">--:--:--</span>
+        </div>
+        <div class="clock-foot">
+          <span class="live-indicator"></span>
+          HORA DEL DISPOSITIVO
+        </div>
+      </div>
+    </section>
+
+    <section class="action-section">
+      <p class="instruction">Presiona para registrar la hora que será dentro de 30 minutos.</p>
+      <button id="startBtn" class="start-btn" type="button">
+        <span class="button-icon" aria-hidden="true">＋</span>
+        <span>INICIAR</span>
+      </button>
+      <div class="limit-note"><span id="ticketCount">0</span> / 2 tickets ocupados</div>
+    </section>
+
+    <section class="tickets-section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">TUS REGISTROS</div>
+          <h2>Tickets</h2>
+        </div>
+        <span class="section-tag">+30 MIN</span>
+      </div>
+      <div id="tickets" class="tickets-list">
+        <div class="empty-state">
+          <div class="empty-symbol">＋</div>
+          <p>Todavía no hay tickets.</p>
+          <span>Presiona INICIAR para crear el primero.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="historySection" class="history-section hidden">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ARCHIVO LOCAL</div>
+          <h2>Registro de ayer</h2>
+        </div>
+        <span class="section-tag muted-tag">GUARDADO</span>
+      </div>
+      <div id="historyContent"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Funciona sin conexión después de la primera carga.</span>
+      <button id="clearBtn" type="button">Borrar tickets de hoy</button>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
